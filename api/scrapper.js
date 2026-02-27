@@ -7,7 +7,7 @@ async function info(slug) {
     let author = []
     let genres = []
 
-    res = await axios.get(`https://manhwa18.net/${slug}.html`)
+    res = await axios.get(`https://manhwa18.net/${slug}`)
     const body = await res.data;
     const $ = cheerio.load(body)
 
@@ -56,7 +56,7 @@ async function all(slug) {
 
     let m_list = []
 
-    res = await axios.get(`https://manhwa18.net/manga-list.html?listType=allABC`)
+    res = await axios.get(`https://manhwa18.net/manga-list?listType=allABC`)
     const body = await res.data;
     const $ = cheerio.load(body)
 
@@ -80,7 +80,7 @@ async function latest(page) {
 
     let m_list = []
 
-    res = await axios.get(`https://manhwa18.net/manga-list.html?listType=pagination&page=${page}&artist=&author=&group=&m_status=&name=&genre=&ungenre=&sort=last_update&sort_type=DESC`)
+    res = await axios.get(`https://manhwa18.net/manga-list?listType=pagination&page=${page}&artist=&author=&group=&m_status=&name=&genre=&ungenre=&sort=last_update&sort_type=DESC`)
     const body = await res.data;
     const $ = cheerio.load(body)
 
@@ -121,7 +121,7 @@ async function chapter(slug) {
 
     let ch_list = []
 
-    res = await axios.get(`https://manhwa18.net/${slug}.html`)
+    res = await axios.get(`https://manhwa18.net/${slug}`)
     const body = await res.data;
     const $ = cheerio.load(body)
 
@@ -160,4 +160,5 @@ module.exports = {
     all,
     info,
     chapter
+
 }
